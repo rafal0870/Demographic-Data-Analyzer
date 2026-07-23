@@ -1,0 +1,43 @@
+import pandas as pd
+
+df= pd.DataFrame({
+    'age': [25, 40, 35, 30],
+    'workclass': ['Private', 'Self-emp-not-inc', 'Private', 'Private'],
+    'fnlwgt': [12345, 12345, 12345, 12345],
+    'education': ['Bachelors', '11th ', 'Bachelors', 'Bachelors'],
+    'education-num': [13, 13, 9, 7],
+    'marital-status': ['Married-civ-spouse', 'Divorced', 'Married-civ-spouse', 'Married-civ-spouse'],
+    'occupation': ['Exec-managerial', 'Handlers-cleaners', 'Exec-managerial', 'Exec-managerial'],
+    'relationship': ['Husband', 'Not-in-family', 'Husband', 'Wife'],
+    'race': ['White', 'White', 'White', 'Black'],
+    'sex': ['Male', 'Male', 'Male', 'Female'],
+    'capital-gain': [2174, 0, 0, 0],
+    'capital-loss': [0, 0, 0, 0],
+    'hours-per-week': [40, 13, 40, 40],
+    'native-country': ['United-States', 'United-States', 'United-States', 'Cuba'],
+    'salary': ['<=50K', '<=50K', '<=50K', '>50K']
+})
+
+race_count = df['race'].value_counts()
+print(race_count)
+print('average age of men : ', df[df['sex'] == 'Male']['age'].mean())
+percentage_bachelors = (df['education']== "Bachelors").mean() *100
+print('Percentage with Bachelors degrees : ', percentage_bachelors)
+advance=(df["education"] == "Bachelors") | (df["education"] == "Masters") | (df["education"] == "Doctorate")
+higher_education = (df[advance]["salary"] == ">50K").mean() * 100
+print("higher education salary more than 50K :  ",higher_education )
+not_advance= ~advance
+not_higher_education= (df[not_advance]["salary"] == ">50K").mean() * 100
+print("without higher education salary more than 50K :  ",not_higher_education)
+min_work_hours = df['hours-per-week'].min()
+print('minimum number of hours a person works per week : ', min_work_hours)
+less=df[df['hours-per-week'] == min_work_hours]
+minimum_workers_salary= (less['salary']== '>50K').mean() *100
+print('minimum workers salary : ' ,minimum_workers_salary)
+salary=df['salary']== '>50K'
+max_salay_country= df['native-country'][salary].max()
+print('country has the highest percentage of people that earn >50K : ',max_salay_country )
+precentge_salay_country = (df['native-country'][salary]).value_counts() / df['native-country'].value_counts() * 100
+print("country's percentage  : " ,precentge_salay_country )
+most_popular_occupation_Cuba = (df[(df['native-country']=='Cuba') & (df['salary']=='>50K')]['occupation'].value_counts())
+print('most_popular_occupation_>50K_Cuba : ', most_popular_occupation_Cuba)
